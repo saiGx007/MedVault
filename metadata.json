@@ -1,0 +1,6 @@
+{
+  "name": "MedVault",
+  "description": "Smart healthcare appointment booking and digital prescription management platform.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

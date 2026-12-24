@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-subtle: #eef2f7;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-soft: #eff6ff;
+  --color-sidebar: #0f172a;
+  --color-ok: #157347;
+  --color-warn: #a15206;
+  --color-danger: #b42318;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  select {
+    touch-action: manipulation;
+  }
+
+  /* Prevent automatic viewport zoom when focusing inputs on iOS Safari */
+  @media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: var(--color-accent);
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.card-surface {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px -8px rgba(15, 23, 42, 0.06);
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+.card-elevate:hover {
+  transform: translateY(-3px);
+  border-color: #bfdbfe;
+  box-shadow: 0 12px 26px -12px rgba(37, 99, 235, 0.18), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+}
+
+.hero-surface {
+  background: linear-gradient(125deg, #0f172a 0%, #172554 55%, #2563eb 100%);
+  border-radius: 1rem;
+  box-shadow: 0 14px 34px -16px rgba(23, 37, 84, 0.55);
+}
+
+.btn-3d {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.btn-3d:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.5);
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+}
+
+.row-lift {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.row-lift:hover {
+  background-color: #f8fafc;
+  transform: translateX(3px);
+}
+
+.icon-float {
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms ease;
+}
+
+.group:hover .icon-float {
+  transform: translateY(-2px) scale(1.08) rotate(-4deg);
+  box-shadow: 0 8px 16px -8px rgba(37, 99, 235, 0.35);
+}
+
+.logo-3d {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms ease;
+  transform-style: preserve-3d;
+}
+
+.group\/logo:hover .logo-3d {
+  transform: perspective(400px) rotateY(14deg) rotateX(-8deg) scale(1.06);
+  box-shadow: 0 10px 22px -6px rgba(37, 99, 235, 0.55);
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: perspective(800px) translateY(14px) rotateX(6deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(800px) translateY(0) rotateX(0deg);
+  }
+}
+
+.animate-view {
+  animation: viewEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.stagger-in {
+  opacity: 0;
+  animation: staggerIn 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mvMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes mvFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes mvShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.mv-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mvMarquee 32s linear infinite;
+}
+
+.mv-marquee-wrap:hover .mv-marquee-track {
+  animation-play-state: paused;
+}
+
+.mv-float-slow {
+  animation: mvFloat 6.5s ease-in-out infinite;
+}
+
+.mv-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.mv-btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.mv-btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+}
+
+.mv-btn-shine:hover::after {
+  animation: mvShimmer 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view,
+  .stagger-in,
+  .mv-marquee-track,
+  .mv-float-slow {
+    opacity: 1;
+    animation: none;
+  }
+  .mv-btn-shine:hover::after {
+    animation: none;
+  }
+  .card-elevate:hover,
+  .btn-3d:hover:not(:disabled),
+  .row-lift:hover,
+  .group:hover .icon-float,
+  .group\/logo:hover .logo-3d {
+    transform: none;
+  }
+}
