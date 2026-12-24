@@ -52,4 +52,4 @@ Or build with Docker using the included `Dockerfile`.
 - **Consent Access Requests:** `GET /api/access-requests/patient`, `POST /api/access-requests/request`, `POST /api/access-requests/{reqId}/respond`, `POST /api/access-requests/{reqId}/revoke`
 - **Feedback & Notifications:** `POST /api/feedbacks/submit`, `GET /api/feedbacks/doctor/my-reviews`, `GET /api/notifications/my-alerts`, `PUT /api/notifications/{id}/read`, `PUT /api/notifications/read-all`
 - **Location Module (authenticated):** `GET /api/location/reverse-geocode?lat=...&lng=...`, `GET /api/location/geocode?address=...`
-- **Admin:** `GET /api/admin/overview`, `GET /api/admin/users`, `GET /api/admin/appointments`, `PUT /api/admin/doctors/{doctorUid}/verify`, `PUT /api/admin/users/{targetUid}/status`
+- **Admin:** `GET /api/admin/overview`, `GET /api/admin/users`, `POST /api/admin/doctors`, `GET /api/admin/appointments`, `PUT /api/admin/doctors/{doctorUid}/verify`, `PUT /api/admin/users/{targetUid}/status`
